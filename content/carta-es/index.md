@@ -6,6 +6,7 @@ ShowReadingTime: false
 ShowWordCount: false
 ShowBreadCrumbs: false
 ShowPostNavLinks: false
+searchHidden: true
 layout: "carta-es"
 outputs:
   - HTML
