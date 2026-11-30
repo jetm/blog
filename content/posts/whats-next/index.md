@@ -71,7 +71,7 @@ opportunity.
 If you are working on something that fits - or know someone who is - I
 would love to hear from you.
 
-- **Email:** [javier@jetm.me](mailto:javier@jetm.me)
+- **Email:** {{< contact-email >}}
 - **LinkedIn:** [cr.linkedin.com/in/javiertia](https://cr.linkedin.com/in/javiertia)
 - **GitHub:** [github.com/jetm](https://github.com/jetm)
 - **CV:** [jetm.github.io/blog/cv](/blog/cv/)
