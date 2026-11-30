@@ -44,9 +44,9 @@ machine does.
 
 The fix is one line. It reproduces deterministically in about 0.2 seconds on a
 512 MiB scratch filesystem, there is an xfstests case that fails without the
-fix and passes with it, and the series has been
-[applied to for-next](https://lore.kernel.org/linux-xfs/20260810230611.2859909-8-floss@jetm.me/)
-by XFS maintainer Carlos Maiolino.
+fix and passes with it, and the series is
+[merged into Linus's mainline tree](https://lore.kernel.org/linux-xfs/20260810230611.2859909-8-floss@jetm.me/)
+as of 2026-09-07, not yet in a tagged release.
 
 ## The same thing without the jargon
 
@@ -515,10 +515,14 @@ the point it happens instead of three layers downstream, a naming cleanup,
 a comment correction, and a diagnostic that prints the real errno at the
 shutdown site.
 
-Carlos Maiolino applied all six to for-next on 2026-09-03. The fix landed as
-[`47531ec00c81`](https://lore.kernel.org/linux-xfs/20260810230611.2859909-8-floss@jetm.me/)
-(`xfs: initialise args->total for parent pointer updates`); the full commit
-list is in the References section below.
+Carlos Maiolino applied all six to for-next on 2026-09-03, and they were
+pulled into Linus's tree during the next merge window. Rebasing onto mainline
+gave every patch a new hash; the fix landed as
+[`8e4ebb6afaa3`](https://github.com/torvalds/linux/commit/8e4ebb6afaa34bd2e8ce52da231003d24111c2d6)
+(`xfs: initialise args->total for parent pointer updates`), committed
+2026-09-07. The full commit list is in the References section below. It has
+not shipped in a numbered release yet: `v6.19`, the most recent tag, was cut
+2026-02-08, five months before this series existed.
 
 ## A variant I have not proven
 
@@ -660,14 +664,15 @@ developer builds is documentation, not a guard.
 ## References
 
 - [The v3 series on lore](https://lore.kernel.org/linux-xfs/20260810230611.2859909-8-floss@jetm.me/)
-  - `[PATCH v3 0/6] xfs: fix filesystem shutdown from parent pointer reservation underflow`, posted 2026-08-10, applied to for-next 2026-09-03
-- Applied commits (for-next):
-  - `08e6a7587c0a` - xfs: initialise error in xfs_defer_finish_one()
-  - `6c81238928c1` - xfs: give the deferred barrier op type a name
-  - `17783da399db` - xfs: report the error that made deferred work shut down the fs
-  - `410822bd69ef` - xfs: correct the parent pointer space reservation comment
-  - `47531ec00c81` - xfs: initialise args->total for parent pointer updates
-  - `21a0382da84f` - xfs: assert the reservation covers each da fork growth
+  - `[PATCH v3 0/6] xfs: fix filesystem shutdown from parent pointer reservation underflow`, posted 2026-08-10, applied to for-next 2026-09-03, pulled into mainline 2026-09-07
+- Mainline commits (hashes below are post-rebase; the for-next hashes
+  Carlos applied no longer exist as such once Linus pulled the branch):
+  - [`6176d21d7bd6`](https://github.com/torvalds/linux/commit/6176d21d7bd609632c5b7e87a3adb9be29ec1e72) - xfs: initialise error in xfs_defer_finish_one()
+  - [`91c15cee394e`](https://github.com/torvalds/linux/commit/91c15cee394e9958898ef1ed55d9ced4c26e2800) - xfs: give the deferred barrier op type a name
+  - [`d058f24b163a`](https://github.com/torvalds/linux/commit/d058f24b163a8d63866ac6bbe5f06b41aabe97d7) - xfs: report the error that made deferred work shut down the fs
+  - [`6c0fc3cb4e87`](https://github.com/torvalds/linux/commit/6c0fc3cb4e879927b338b4fcb6de6a25c0a67608) - xfs: correct the parent pointer space reservation comment
+  - [`8e4ebb6afaa3`](https://github.com/torvalds/linux/commit/8e4ebb6afaa34bd2e8ce52da231003d24111c2d6) - xfs: initialise args->total for parent pointer updates
+  - [`0fe77e57588b`](https://github.com/torvalds/linux/commit/0fe77e57588b989450d668f7c978bb0264c5c340) - xfs: assert the reservation covers each da fork growth
 - `fs/xfs/libxfs/xfs_parent.c` - `xfs_parent_da_args_init()`
 - `fs/xfs/libxfs/xfs_da_btree.c:2357` - the underflowing subtraction
 - `fs/xfs/libxfs/xfs_alloc.c:2523-2535` - `xfs_alloc_space_available()`
