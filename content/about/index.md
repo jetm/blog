@@ -85,6 +85,6 @@ Based in Costa Rica, working remotely with clients worldwide.
 
 **Get in touch:**
 
-- Email: [javier@jetm.me](mailto:javier@jetm.me)
+- Email: {{< contact-email >}}
 - LinkedIn: [linkedin.com/in/javiertia](https://www.linkedin.com/in/javiertia/)
 - GitHub: [github.com/jetm](https://github.com/jetm/)

@@ -1,0 +1,18 @@
+{{- /*
+  The contact alias is split into two data attributes so the joined string never
+  appears in the raw HTML: harvesters that regex page source for addresses do not
+  see it. The span text is what a reader sees when scripts do not run; the inline
+  script below joins the parts in the browser and swaps in a mailto link.
+*/ -}}
+{{- $u := "contact" -}}
+{{- $d := "jetm.me" -}}
+<span class="contact-email" data-u="{{ $u }}" data-d="{{ $d }}">{{ $u }} [at] {{ replace $d "." " [dot] " }}</span>
+<script>
+  document.querySelectorAll('span.contact-email').forEach(function (el) {
+    var addr = el.dataset.u + '@' + el.dataset.d;
+    var a = document.createElement('a');
+    a.href = 'mailto:' + addr;
+    a.textContent = addr;
+    el.replaceWith(a);
+  });
+</script>
