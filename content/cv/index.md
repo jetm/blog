@@ -42,8 +42,8 @@ management (libefivar)
 **Wireless:** mac80211, cfg80211, mt76 driver family, btusb/btmtk Bluetooth stack
 
 **Platforms:** ARM/AArch64/ARMv8, x86-64, RISC-V, QEMU, Raspberry Pi 4/5, NXP
-i.MX, NVIDIA Jetson Orin, AWS Graviton2, Zena CSS vSoC, Qualcomm, MediaTek,
-Xilinx/AMD KV260, Synquacer
+i.MX, NVIDIA Jetson Orin/AGX Thor, AWS Graviton2, Zena CSS vSoC, Qualcomm,
+MediaTek, Xilinx/AMD KV260, Synquacer
 
 **Embedded:** BSP development, board bring-up, device tree (DTS/DTB),
 cross-compilation, UART/I2C/SPI, systemd, udev, initramfs
