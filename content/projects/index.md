@@ -238,8 +238,40 @@ Selected highlights below; the link above is the full public history.
 - [meta-avocado#318](https://github.com/avocado-linux/meta-avocado/pull/318) - avocado-flash: refuse a payload older than the build it should carry
 - [meta-avocado#631](https://github.com/avocado-linux/meta-avocado/pull/631) - Fix eight bugs found porting Jetson and Pi 5 to 2026
 - [meta-avocado#528](https://github.com/avocado-linux/meta-avocado/pull/528) - nvidia/stone: Verify the failed boot before a Jetson rollback switches slot
+- [bsp-jetson-orin-nano#6](https://github.com/avocado-linux/bsp-jetson-orin-nano/pull/6) - avocado.yaml: Scale the CPU and GPU frequency at idle
+- [bsp-jetson-orin-nano#8](https://github.com/avocado-linux/bsp-jetson-orin-nano/pull/8) - Add an opt-in overlay for microSD behind an SD mux
 
 *[More merged PRs matching this theme →](https://github.com/search?q=org%3Aavocado-linux+is%3Apr+is%3Amerged+author%3Ajetm+in%3Atitle+jetson+OR+device-tree+OR+avocado-flash+OR+provision&type=pullrequests)*
+
+### A/B OS updates and EFI boot-slot reliability
+
+- [avocadoctl#36](https://github.com/avocado-linux/avocadoctl/pull/36) - Make efibootmgr A/B updates stick and recreate lost entries
+- [avocadoctl#37](https://github.com/avocado-linux/avocadoctl/pull/37) - os_update: Match EFI slot entries by partition
+- [avocadoctl#41](https://github.com/avocado-linux/avocadoctl/pull/41) - os_update: Resolve slot partitions on the booted disk
+- [meta-avocado#390](https://github.com/avocado-linux/meta-avocado/pull/390) - Resolve the OTA target slot on the booted disk
+- [meta-avocado#400](https://github.com/avocado-linux/meta-avocado/pull/400) - Resolve OTA partition labels from sysfs, not busybox blkid
+
+*[More merged PRs matching this theme →](https://github.com/search?q=org%3Aavocado-linux+is%3Apr+is%3Amerged+author%3Ajetm+in%3Atitle+efibootmgr+OR+slot+OR+os_update+OR+OTA&type=pullrequests)*
+
+### Raspberry Pi 5 platform enablement
+
+- [meta-avocado#455](https://github.com/avocado-linux/meta-avocado/pull/455) - meta-avocado-raspberrypi: Build Pi 5 drivers
+- [meta-avocado#500](https://github.com/avocado-linux/meta-avocado/pull/500) - meta-avocado-raspberrypi: Port the device-tree overlay pipeline and deliver boot_config
+- [meta-avocado#470](https://github.com/avocado-linux/meta-avocado/pull/470) - meta-avocado-raspberrypi: Ship python3-lgpio for the Pi 5
+- [meta-avocado#479](https://github.com/avocado-linux/meta-avocado/pull/479) - meta-avocado-raspberrypi: Ship a CPU onnxruntime 1.26.0 for the Pi 5
+- [meta-avocado#617](https://github.com/avocado-linux/meta-avocado/pull/617) - meta-avocado-raspberrypi: Ship the wdt watchdog HAT tool on the Pi
+
+*[More merged PRs matching this theme →](https://github.com/avocado-linux/meta-avocado/pulls?q=is%3Apr+is%3Amerged+author%3Ajetm+in%3Atitle+%22Pi+5%22+OR+raspberrypi)*
+
+### Reference examples and field guides
+
+- [references#29](https://github.com/avocado-linux/references/pull/29) - Add a reference for TPM-sealed /var on Jetson
+- [references#37](https://github.com/avocado-linux/references/pull/37) - pi5-provisioned-wifi: Add reference for Wi-Fi credentials provisioned into /var
+- [references#38](https://github.com/avocado-linux/references/pull/38) - pi5-cellular-modems: Add reference for USB cellular modems on a Pi 5
+- [references#42](https://github.com/avocado-linux/references/pull/42) - pi5-network-profiles: Add a reference for selectable network profiles
+- [references#48](https://github.com/avocado-linux/references/pull/48) - Add container-dev-loop reference for container dev mode
+
+*[More merged PRs matching this theme →](https://github.com/avocado-linux/references/pulls?q=is%3Apr+is%3Amerged+author%3Ajetm)*
 
 ### Deploy and connect tooling reliability
 
@@ -267,8 +299,10 @@ Selected highlights below; the link above is the full public history.
 - [docs#477](https://github.com/peridio/docs/pull/477) - Correct the verification claims in the hardened-boot i.MX93 note
 - [docs#453](https://github.com/peridio/docs/pull/453) - Document stale-volume build recovery in the QEMU guide
 - [docs#480](https://github.com/peridio/docs/pull/480) - deps: advance the security overrides onto their patched versions
+- [docs#558](https://github.com/peridio/docs/pull/558) - hardware: Add a Zena CSS bringup page
+- [docs#553](https://github.com/peridio/docs/pull/553) - Add Arm64 UEFI target and Innexis ANA bringup page
 
-*[More merged PRs matching this theme →](https://github.com/peridio/docs/pulls?q=is%3Apr+is%3Amerged+author%3Ajetm+in%3Atitle+imx93+OR+%22hardened-boot%22+OR+security+OR+deps)*
+*[More merged PRs matching this theme →](https://github.com/peridio/docs/pulls?q=is%3Apr+is%3Amerged+author%3Ajetm+in%3Atitle+imx93+OR+%22hardened-boot%22+OR+security+OR+deps+OR+bringup)*
 
 ### Offline and feed-based builds
 
@@ -288,7 +322,7 @@ Selected highlights below; the link above is the full public history.
 
 *[More merged PRs matching this theme →](https://github.com/avocado-linux/avocado-mcp/pulls?q=is%3Apr+is%3Amerged+author%3Ajetm)*
 
-- **Repositories:** [meta-avocado](https://github.com/avocado-linux/meta-avocado), [avocado-cli](https://github.com/avocado-linux/avocado-cli), [avocado-mcp](https://github.com/avocado-linux/avocado-mcp), [peridio/docs](https://github.com/peridio/docs)
+- **Repositories:** [meta-avocado](https://github.com/avocado-linux/meta-avocado), [avocado-cli](https://github.com/avocado-linux/avocado-cli), [avocadoctl](https://github.com/avocado-linux/avocadoctl), [avocado-mcp](https://github.com/avocado-linux/avocado-mcp), [references](https://github.com/avocado-linux/references), [peridio/docs](https://github.com/peridio/docs)
 - **Language:** BitBake, Shell, Rust, TypeScript, MDX
 
 ---

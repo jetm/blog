@@ -114,6 +114,14 @@ plus Peridio's documentation site and internal tooling.
 - Built avocado-mcp, an MCP server for Avocado Linux, and added offline
   builds to avocado-cli: a feed-first build loop, repodata indexing, and an
   `--offline`/`AVOCADO_OFFLINE` mode for building without network access.
+- Hardened A/B OS updates in avocadoctl: efibootmgr entries that stick
+  across reboots and recreate lost ones, EFI slot entries matched by
+  partition, and OTA target-slot resolution read from sysfs instead of
+  busybox blkid.
+- Drove Raspberry Pi 5 platform enablement in meta-avocado (GPIO, ONNX
+  Runtime, watchdog tooling, the device-tree overlay pipeline) and wrote
+  reference examples spanning Jetson TPM-sealed `/var`, Pi 5 Wi-Fi and
+  cellular provisioning, and container dev mode.
 - [300+ merged pull requests](https://github.com/search?q=org%3Aavocado-linux+org%3Aperidio+author%3Ajetm+is%3Apr+is%3Amerged&type=pullrequests)
   since joining across public and private Peridio repos, including
   meta-avocado, avocado-cli, avocadoctl, avocado-mcp, vendor-bitbake, and
