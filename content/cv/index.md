@@ -17,9 +17,9 @@ Senior Systems Engineer with 15+ years of production embedded software
 experience, specializing in upstream Linux kernel development,
 Yocto/OpenEmbedded, embedded security (UEFI Secure Boot, OP-TEE), and CI/CD
 infrastructure for hardware. Active upstream contributor with recent merges
-into mainline Linux (Bluetooth, libcamera), an XFS filesystem fix applied to
-the for-next branch, and active patch series under review on linux-wireless@
-and linux-firmware. Currently Principal Embedded Linux Engineer at Peridio.
+into mainline Linux (Bluetooth, libcamera, XFS), and active patch series
+under review on linux-wireless@ and linux-firmware. Currently Principal
+Embedded Linux Engineer at Peridio.
 
 ## Technical Skills
 
@@ -70,8 +70,8 @@ open-source tooling work and writing technical articles.
 - Authored a libcamera follow-up patch series for OV2740 sensor tuning
   calibrated from Intel's AIQB binary.
 - Diagnosed and fixed an XFS filesystem shutdown caused by an uninitialised
-  block reservation in the parent-pointer code path; 6-patch series applied
-  to for-next by the XFS maintainer.
+  block reservation in the parent-pointer code path; 6-patch series merged
+  into mainline Linux (Sep 2026), not yet in a tagged release.
 - Published technical writing on Yocto build performance, CRA compliance,
   libcamera sensor calibration, kernel debugging with persistent ftrace
   buffers, and the experience of navigating a job search as a senior
@@ -100,19 +100,23 @@ plus Peridio's documentation site and internal tooling.
 - Added fuse-free FIT-based verified boot for i.MX93 (avocado-imx93-frdm) and
   LUKS2-encrypted `/var` unified across board targets.
 - Built SBOM and CVE-tracking coverage into the image pipeline: rootfs builds
-  now run far enough to emit their SPDX SBOM, and a qemux86-64 kas wrapper
-  inherits SBOM and cve-check by default.
+  now run far enough to emit their SPDX SBOM, a qemux86-64 kas wrapper
+  inherits SBOM and cve-check by default, and a whole-feed scan consolidates
+  every package's CVE status into one report.
 - Fixed device provisioning across NXP i.MX and NVIDIA Jetson Orin targets:
   device-tree overlay delivery, `avocado-flash` payload-version guards
-  against downgrade, and five silent failures provisioning a Jetson Orin
-  Nano Developer Kit.
+  against downgrade, five silent failures provisioning a Jetson Orin Nano
+  Developer Kit, and boot verification before a Jetson rollback switches slot.
 - Fixed deploy, connect, and VM tooling reliability in avocado-cli: a
   repo-server startup race, abandoned build-volume cleanup, QEMU q35 NIC
   and tpm2 boot stalls, and Container Dev Mode's host CLI and push path.
-- [100+ merged pull requests](https://github.com/search?q=org%3Aavocado-linux+org%3Aperidio+author%3Ajetm+is%3Apr+is%3Amerged&type=pullrequests)
+- Built avocado-mcp, an MCP server for Avocado Linux, and added offline
+  builds to avocado-cli: a feed-first build loop, repodata indexing, and an
+  `--offline`/`AVOCADO_OFFLINE` mode for building without network access.
+- [300+ merged pull requests](https://github.com/search?q=org%3Aavocado-linux+org%3Aperidio+author%3Ajetm+is%3Apr+is%3Amerged&type=pullrequests)
   since joining across public and private Peridio repos, including
-  meta-avocado, avocado-cli, avocadoctl, vendor-bitbake, and Peridio's
-  documentation site (the link shows the public subset only).
+  meta-avocado, avocado-cli, avocadoctl, avocado-mcp, vendor-bitbake, and
+  Peridio's documentation site (the link shows the public subset only).
 
 ---
 
@@ -204,7 +208,7 @@ enterprise networking hardware.
 
 ## Upstream Contributions
 
-Selected upstream patches and 250+ merged PRs/MRs: [jetm.github.io/blog/projects](https://jetm.github.io/blog/projects/)
+Selected upstream patches and 500+ merged PRs/MRs: [jetm.github.io/blog/projects](https://jetm.github.io/blog/projects/)
 
 ## Projects & Tooling
 

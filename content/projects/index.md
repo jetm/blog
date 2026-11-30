@@ -1,6 +1,6 @@
 ---
 title: "Projects & Contributions"
-description: "Upstream kernel patches, open source tools, 250+ merged PRs/MRs across GitHub and GitLab, and published writing on Linux internals"
+description: "Upstream kernel patches, open source tools, 500+ merged PRs/MRs across GitHub and GitLab, and published writing on Linux internals"
 ShowToc: true
 ShowWordCount: false
 ShowReadingTime: false
@@ -8,7 +8,7 @@ TocOpen: true
 ---
 
 Linux kernel patches under active upstream review, open source tools
-used in production, 250+ merged pull requests and merge requests
+used in production, 500+ merged pull requests and merge requests
 across GitHub and GitLab, and published technical writing on systems
 engineering. Everything listed here is public and verifiable.
 
@@ -100,9 +100,9 @@ parent-pointer growth path, and defeats a downstream `-ENOSPC` guard.
 Root-caused via a persistent, boot-mapped ftrace buffer that survives
 the resulting kexec/reboot, with a deterministic reproducer and an
 xfstests regression case. Applied to for-next by XFS maintainer Carlos
-Maiolino.
+Maiolino, then pulled into Linus's mainline tree the same week.
 
-- **Status:** Applied to for-next (Sep 2026)
+- **Status:** Merged into mainline Linux, commit [`8e4ebb6afaa3`](https://github.com/torvalds/linux/commit/8e4ebb6afaa34bd2e8ce52da231003d24111c2d6) (Sep 2026); not yet in a tagged release
 - **Mailing list:** [linux-xfs v3 series](https://lore.kernel.org/linux-xfs/20260810230611.2859909-8-floss@jetm.me/)
 - **Blog post:** [XFS shut down with -ENOSPC and 862 GiB free](/blog/posts/xfs-enospc-shutdown-uninitialised-reservation/)
 - **Language:** C
@@ -197,7 +197,7 @@ applicable after manual edits.
 Contributions to [Avocado Linux](https://www.avocadolinux.org), Peridio's
 open-source Yocto/OpenEmbedded distro for embedded Linux devices, plus
 Peridio's documentation site.
-[100+ merged pull requests](https://github.com/search?q=org%3Aavocado-linux+org%3Aperidio+author%3Ajetm+is%3Apr+is%3Amerged&type=pullrequests)
+[300+ merged pull requests](https://github.com/search?q=org%3Aavocado-linux+org%3Aperidio+author%3Ajetm+is%3Apr+is%3Amerged&type=pullrequests)
 since June 2026 across the public repos below; a comparable volume of
 work sits in Peridio's private company repos and is not listed here.
 Selected highlights below; the link above is the full public history.
@@ -225,15 +225,19 @@ Selected highlights below; the link above is the full public history.
 - [meta-avocado#323](https://github.com/avocado-linux/meta-avocado/pull/323) - Build the rootfs image far enough to emit its SBOM
 - [meta-avocado#313](https://github.com/avocado-linux/meta-avocado/pull/313) - Add a qemux86-64 kas wrapper that inherits SBOM and cve-check
 - [meta-avocado#312](https://github.com/avocado-linux/meta-avocado/pull/312) - Delete the runtime SPDX task oe-core's nospdx misses
+- [meta-avocado#693](https://github.com/avocado-linux/meta-avocado/pull/693) - meta-avocado-sbom: Scan the whole package feed for CVEs
+- [meta-avocado#536](https://github.com/avocado-linux/meta-avocado/pull/536) - meta-avocado-sbom: List every CVE status in one report
 
 *[More merged PRs matching this theme →](https://github.com/avocado-linux/meta-avocado/pulls?q=is%3Apr+is%3Amerged+author%3Ajetm+in%3Atitle+sbom+OR+spdx+OR+cve-check)*
 
-### Device provisioning (NXP i.MX, NVIDIA Jetson Orin)
+### Device provisioning (NXP i.MX, NVIDIA Jetson Orin, Raspberry Pi 5)
 
 - [avocado-cli#183](https://github.com/avocado-linux/avocado-cli/pull/183) - Provision and build declared device-tree overlays
 - [meta-avocado#292](https://github.com/avocado-linux/meta-avocado/pull/292) - Deliver device-tree overlays on Jetson
 - [meta-avocado#291](https://github.com/avocado-linux/meta-avocado/pull/291) - Fix five silent failures provisioning a Jetson Orin Nano Developer Kit
 - [meta-avocado#318](https://github.com/avocado-linux/meta-avocado/pull/318) - avocado-flash: refuse a payload older than the build it should carry
+- [meta-avocado#631](https://github.com/avocado-linux/meta-avocado/pull/631) - Fix eight bugs found porting Jetson and Pi 5 to 2026
+- [meta-avocado#528](https://github.com/avocado-linux/meta-avocado/pull/528) - nvidia/stone: Verify the failed boot before a Jetson rollback switches slot
 
 *[More merged PRs matching this theme →](https://github.com/search?q=org%3Aavocado-linux+is%3Apr+is%3Amerged+author%3Ajetm+in%3Atitle+jetson+OR+device-tree+OR+avocado-flash+OR+provision&type=pullrequests)*
 
@@ -266,8 +270,26 @@ Selected highlights below; the link above is the full public history.
 
 *[More merged PRs matching this theme →](https://github.com/peridio/docs/pulls?q=is%3Apr+is%3Amerged+author%3Ajetm+in%3Atitle+imx93+OR+%22hardened-boot%22+OR+security+OR+deps)*
 
-- **Repositories:** [meta-avocado](https://github.com/avocado-linux/meta-avocado), [avocado-cli](https://github.com/avocado-linux/avocado-cli), [peridio/docs](https://github.com/peridio/docs)
-- **Language:** BitBake, Shell, Rust, MDX
+### Offline and feed-based builds
+
+- [avocado-cli#398](https://github.com/avocado-linux/avocado-cli/pull/398) - Add --offline and AVOCADO_OFFLINE
+- [avocado-cli#394](https://github.com/avocado-linux/avocado-cli/pull/394) - Add the feed-first build loop: loopback, preflight, init --minimal
+- [avocado-cli#396](https://github.com/avocado-linux/avocado-cli/pull/396) - Add avocado feed index to write repodata for a directory of RPMs
+- [avocado-cli#390](https://github.com/avocado-linux/avocado-cli/pull/390) - Add provision --dry-run and host mount export
+- [avocado-cli#421](https://github.com/avocado-linux/avocado-cli/pull/421) - stacks: Share layers for repos projects with content-pinned feeds
+
+*[More merged PRs matching this theme →](https://github.com/avocado-linux/avocado-cli/pulls?q=is%3Apr+is%3Amerged+author%3Ajetm+in%3Atitle+offline+OR+feed)*
+
+### avocado-mcp: an MCP server for Avocado Linux
+
+- [avocado-mcp#32](https://github.com/avocado-linux/avocado-mcp/pull/32) - Add the feed-first build loop and exact-name coverage
+- [avocado-mcp#33](https://github.com/avocado-linux/avocado-mcp/pull/33) - Clear all 17 npm audit advisories
+- [avocado-mcp#34](https://github.com/avocado-linux/avocado-mcp/pull/34) - Add the check-build-path tool
+
+*[More merged PRs matching this theme →](https://github.com/avocado-linux/avocado-mcp/pulls?q=is%3Apr+is%3Amerged+author%3Ajetm)*
+
+- **Repositories:** [meta-avocado](https://github.com/avocado-linux/meta-avocado), [avocado-cli](https://github.com/avocado-linux/avocado-cli), [avocado-mcp](https://github.com/avocado-linux/avocado-mcp), [peridio/docs](https://github.com/peridio/docs)
+- **Language:** BitBake, Shell, Rust, TypeScript, MDX
 
 ---
 
